@@ -37,3 +37,8 @@ public interface ITimePickerService
 {
     Task<(int Hour, int Minute)?> PickTimeAsync(int initialHour, int initialMinute);
 }
+
+public interface IQuickSettingsTileHelper
+{
+    Task<string> RequestAddTileAsync();
+}

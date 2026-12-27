@@ -16,6 +16,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IAlarmScheduler, AndroidAlarmScheduler>();
         builder.Services.AddSingleton<ISoundPickerService, AndroidSoundPickerService>();
         builder.Services.AddSingleton<ITimePickerService, AndroidTimePickerService>();
+        builder.Services.AddSingleton<IQuickSettingsTileHelper, AndroidQuickSettingsTileHelper>();
         builder.Services.AddSingleton<MainPage>();
 
         return builder.Build();

@@ -11,9 +11,11 @@ public sealed class SettingsPage : ContentPage
     private readonly IAlarmStore _alarmStore;
     private readonly IAlarmScheduler _scheduler;
     private readonly ISoundPickerService _soundPicker;
+    private readonly IQuickSettingsTileHelper _tileHelper;
     private readonly Action _onSettingsChanged;
 
     private readonly Label _defaultSoundLabel;
+    private readonly Label _tileStatusLabel;
     private readonly Switch _defaultVibrateSwitch;
     private AlarmSettings _settings;
 
@@ -22,12 +24,14 @@ public sealed class SettingsPage : ContentPage
         IAlarmStore alarmStore,
         IAlarmScheduler scheduler,
         ISoundPickerService soundPicker,
+        IQuickSettingsTileHelper tileHelper,
         Action onSettingsChanged)
     {
         _settingsStore = settingsStore;
         _alarmStore = alarmStore;
         _scheduler = scheduler;
         _soundPicker = soundPicker;
+        _tileHelper = tileHelper;
         _onSettingsChanged = onSettingsChanged;
         _settings = _settingsStore.Get();
 
@@ -75,6 +79,13 @@ public sealed class SettingsPage : ContentPage
         }, 0, 0);
         vibrateRow.Add(_defaultVibrateSwitch, 1, 0);
 
+        _tileStatusLabel = new Label
+        {
+            Text = "Adds Fast Alarm directly to Pixel Quick Settings with zero persistent status-bar alarm icon. Then drag Google's stock 'Alarm' tile out once via Edit (pencil).",
+            TextColor = Color.FromArgb("#9AA0A6"),
+            FontSize = 12
+        };
+
         Content = new ScrollView
         {
             Content = new VerticalStackLayout
@@ -119,16 +130,12 @@ public sealed class SettingsPage : ContentPage
                     }),
                     CreateCard(new VerticalStackLayout
                     {
-                        Spacing = 6,
+                        Spacing = 10,
                         Children =
                         {
-                            new Label { Text = "Pixel Quick Settings Tile", TextColor = Colors.White, FontSize = 15, FontAttributes = FontAttributes.Bold },
-                            new Label
-                            {
-                                Text = "Swipe down twice from the top of your Pixel → tap the Pencil (Edit) icon → drag 'Fast Alarm' into your Quick Settings panel.",
-                                TextColor = Color.FromArgb("#9AA0A6"),
-                                FontSize = 12
-                            }
+                            new Label { Text = "Pixel Quick Settings Tile", TextColor = Colors.White, FontSize = 16, FontAttributes = FontAttributes.Bold },
+                            _tileStatusLabel,
+                            CreateButton("Add Fast Alarm to Quick Settings", "#8AB4F8", "#111318", OnAddQuickSettingsTileClicked)
                         }
                     })
                 }
@@ -163,6 +170,16 @@ public sealed class SettingsPage : ContentPage
         _settingsStore.Save(_settings);
         _scheduler.RescheduleAll(_alarmStore.GetAll());
         _onSettingsChanged();
+    }
+
+    private async void OnAddQuickSettingsTileClicked(object? sender, EventArgs e)
+    {
+        var result = await _tileHelper.RequestAddTileAsync();
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            _tileStatusLabel.Text = result;
+            _tileStatusLabel.TextColor = Color.FromArgb("#8AB4F8");
+        });
     }
 
     private void OnTestRingClicked(object? sender, EventArgs e)

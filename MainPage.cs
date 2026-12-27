@@ -12,6 +12,7 @@ public class MainPage : ContentPage
     private readonly IAlarmScheduler _scheduler;
     private readonly ISoundPickerService _soundPicker;
     private readonly ITimePickerService _timePickerService;
+    private readonly IQuickSettingsTileHelper _tileHelper;
 
     private readonly VerticalStackLayout _alarmListStack;
     private readonly Border _ringingBanner;
@@ -31,13 +32,15 @@ public class MainPage : ContentPage
         IAlarmSettingsStore settingsStore,
         IAlarmScheduler scheduler,
         ISoundPickerService soundPicker,
-        ITimePickerService timePickerService)
+        ITimePickerService timePickerService,
+        IQuickSettingsTileHelper tileHelper)
     {
         _store = store;
         _settingsStore = settingsStore;
         _scheduler = scheduler;
         _soundPicker = soundPicker;
         _timePickerService = timePickerService;
+        _tileHelper = tileHelper;
 
         Title = "Alarm";
         BackgroundColor = Color.FromArgb("#111318");
@@ -542,6 +545,7 @@ public class MainPage : ContentPage
             _store,
             _scheduler,
             _soundPicker,
+            _tileHelper,
             () => MainThread.BeginInvokeOnMainThread(RenderAlarms));
         await Navigation.PushAsync(page);
     }
