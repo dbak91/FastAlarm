@@ -16,6 +16,21 @@ A lightweight, dark-themed Android alarm app built with .NET 10 MAUI and native 
 * **Pixel Quick Settings Tile**
   Includes a native `TileService` (**Fast Alarm**) for the Pixel top dropdown panel that shows the next alarm and lets you stop a ringing alarm in one tap.
 
+## Replacing Pixel's Stock "Alarm" Quick Settings Tile
+
+Android's built-in **Alarm** tile opens whichever app owns the next scheduled alarm (`AlarmManager.getNextAlarmClock()`), but **falls back to Google Clock whenever no alarm is currently enabled**.
+
+To make your Pixel Quick Settings dropdown **always** open **Fast Alarm** (even when zero alarms are set — and let you tap the tile to stop a ringing alarm):
+
+1. **Swipe down twice** from the top of your screen to open the full Quick Settings panel.
+2. Tap the **Pencil (Edit)** icon in the bottom-right corner of the tiles grid.
+3. **Remove the stock tile:** Press, hold, and drag Google's built-in **Alarm** tile down into the *"Hold and drag to add tiles"* section.
+4. **Add Fast Alarm:** Scroll down the inactive tiles list, find **Fast Alarm** (custom alarm clock icon), and drag it up into your active tiles.
+   * *Tip:* Place **Fast Alarm** in the **top 4 tiles** so it's visible on a single swipe down.
+5. Tap **← Back** to save.
+
+*(Optional: If you never use Google Clock at all, you can also go to **Settings → Apps → See all apps → Clock → Disable** so Android never falls back to it.)*
+
 ## Download & Install
 
 Grab `FastAlarm-Signed.apk` (and `FastAlarm-Signed.apk.sha256`) from the [GitHub Releases](https://github.com/dbak91/FastAlarm/releases) page and sideload on any ARM64 Android device (Android 7.0+ / tested on Pixel 8a).
