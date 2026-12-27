@@ -1,0 +1,14 @@
+release-signing/
+.vs/
+bin/
+obj/
+.copilot/
+**/.copilot/
+**/copilot-instructions.md
+/artifacts/android-arm64
+
+# Release signing secrets and build artifacts
+release-signing/
+artifacts/
+diag.log
+msbuild.log

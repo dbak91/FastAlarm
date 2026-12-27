@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g fill="none" stroke="#66DF4A" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left and right bell ears -->
+    <path d="M 142 204 A 56 56 0 0 1 194 156" stroke-width="24" />
+    <path d="M 318 156 A 56 56 0 0 1 370 204" stroke-width="24" />
+    <!-- Main clock body ring -->
+    <circle cx="256" cy="272" r="94" stroke-width="24" />
+    <!-- Clock hands (12 o'clock and 2 o'clock) -->
+    <line x1="256" y1="272" x2="256" y2="216" stroke-width="19" />
+    <line x1="256" y1="272" x2="300" y2="246" stroke-width="19" />
+  </g>
+  <circle cx="256" cy="272" r="15" fill="#66DF4A" />
+</svg>
