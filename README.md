@@ -32,3 +32,7 @@ dotnet test Tests\FastAlarm.Tests.csproj
 # Build signed ARM64 Release APK
 .\scripts\Publish-Sideload.ps1 -RuntimeIdentifier android-arm64
 ```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE) — free for anyone to use, modify, and distribute.
