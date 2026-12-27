@@ -4,8 +4,8 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:paddingStart="4dp"
-    android:paddingEnd="4dp">
+    android:paddingStart="2dp"
+    android:paddingEnd="2dp">
 
     <TextView
         android:id="@+id/notif_compact_title"
@@ -13,20 +13,22 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:text="Alarm"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/notif_title_color"
         android:textSize="15sp"
         android:textStyle="bold"
         android:singleLine="true"
         android:ellipsize="end" />
 
-    <Button
+    <TextView
         android:id="@+id/btn_compact_stop"
-        android:layout_width="84dp"
-        android:layout_height="36dp"
+        android:layout_width="80dp"
+        android:layout_height="34dp"
+        android:gravity="center"
         android:background="@drawable/bg_notif_stop"
         android:text="STOP"
         android:textColor="#FFFFFF"
         android:textSize="13sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        android:includeFontPadding="false" />
 
 </LinearLayout>

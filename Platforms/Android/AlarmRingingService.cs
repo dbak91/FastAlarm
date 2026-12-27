@@ -54,8 +54,7 @@ public sealed class AlarmRingingService : Service
             PendingIntentFlags.UpdateCurrent | PendingIntentFlags.Immutable);
 
         var expandedView = new RemoteViews(PackageName, Resource.Layout.notification_alarm_ringing);
-        expandedView.SetTextViewText(Resource.Id.notif_title, title);
-        expandedView.SetTextViewText(Resource.Id.notif_subtitle, "Ringing");
+        expandedView.SetTextViewText(Resource.Id.notif_title, $"{title} • Ringing");
         expandedView.SetOnClickPendingIntent(Resource.Id.btn_notif_stop, stopPending);
         expandedView.SetOnClickPendingIntent(Resource.Id.btn_notif_snooze, snoozePending);
 

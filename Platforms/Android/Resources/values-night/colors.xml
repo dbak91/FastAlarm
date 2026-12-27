@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="notif_title_color">#FFFFFF</color>
+    <color name="notif_subtitle_color">#B0B5C0</color>
+</resources>
