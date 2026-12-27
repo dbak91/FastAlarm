@@ -24,6 +24,7 @@ public class MainPage : ContentPage
     private readonly HashSet<Guid> _selectedIds = [];
     private Guid? _expandedAlarmId;
     private bool _isSelectMode;
+    private CancellationTokenSource? _statusDismissCts;
 
     public MainPage(
         IAlarmStore store,
@@ -458,6 +459,7 @@ public class MainPage : ContentPage
                 _scheduler.Cancel(alarm.Id);
                 _store.DeleteMany([alarm.Id]);
                 _expandedAlarmId = null;
+                HideStatus();
                 RenderAlarms();
             }), 2, 0);
 
@@ -520,6 +522,7 @@ public class MainPage : ContentPage
         alarm.IsEnabled = true;
         _store.Update(alarm);
         _scheduler.Schedule(alarm);
+        HideStatus();
         RenderAlarms();
     }
 
@@ -627,8 +630,33 @@ public class MainPage : ContentPage
 
     private void ShowStatus(string message)
     {
+        _statusDismissCts?.Cancel();
+        var cts = new CancellationTokenSource();
+        _statusDismissCts = cts;
+
         _statusLabel.Text = message;
         _statusBanner.IsVisible = true;
+
+        _ = AutoDismissStatusAsync(cts.Token);
+    }
+
+    private void HideStatus()
+    {
+        _statusDismissCts?.Cancel();
+        _statusBanner.IsVisible = false;
+    }
+
+    private async Task AutoDismissStatusAsync(CancellationToken ct)
+    {
+        try
+        {
+            await Task.Delay(2500, ct);
+            MainThread.BeginInvokeOnMainThread(() => _statusBanner.IsVisible = false);
+        }
+        catch (TaskCanceledException)
+        {
+            // Replaced by a newer status message or explicitly hidden.
+        }
     }
 
     private void UpdateBulkDeleteCount()
